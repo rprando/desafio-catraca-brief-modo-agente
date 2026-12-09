@@ -211,7 +211,10 @@ describe('F01 — Harness, Auth, Seed Idempotency, and RBAC', () => {
       headers: { cookie: cookieHeader },
     });
     expect(res.statusCode).toBe(403);
+    expect(res.body).toContain('Acesso negado');
+    expect(res.body).toContain('Você não tem permissão para acessar esta página.');
     expect(res.body).not.toContain('Área do Organizador');
+    expect(res.body).not.toContain('Gerencie seus eventos');
     expect(res.body).not.toContain('Organizador A');
   });
 
