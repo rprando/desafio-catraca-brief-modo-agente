@@ -1,5 +1,8 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { prefersJson, requireOrganizer } from '../auth/middleware.js';
+import type { AuthenticatedUser } from '../auth/types.js';
+import type { CheckinResult } from '../checkin/service.js';
+import type { DashboardService, EventDashboardMetrics } from '../dashboard/service.js';
 import {
   EventConflictError,
   EventForbiddenError,
@@ -80,11 +83,37 @@ function buildEditFormValues(event: EventWithAvailability, body?: RawEventInput)
   };
 }
 
+export function buildOrganizerEventViewModel(params: {
+  user: AuthenticatedUser;
+  event: EventWithAvailability;
+  metrics: EventDashboardMetrics;
+  error: string | null;
+  notice: string | null;
+  body?: RawEventInput;
+  checkinResult?: CheckinResult | null;
+  checkinCode?: string;
+}) {
+  return {
+    title: `Gestão: ${params.event.name}`,
+    user: params.user,
+    event: params.event,
+    metrics: params.metrics,
+    error: params.error,
+    notice: params.notice,
+    values: buildEditFormValues(params.event, params.body),
+    checkinResult: params.checkinResult ?? null,
+    checkinCode: params.checkinCode ?? '',
+    formatPriceBrl,
+    formatDateTimePtBr,
+    formatEventStatusPtBr,
+  };
+}
+
 export async function registerEventRoutes(
   app: FastifyInstance,
-  deps: { eventService: EventService },
+  deps: { eventService: EventService; dashboardService: DashboardService },
 ): Promise<void> {
-  const { eventService } = deps;
+  const { eventService, dashboardService } = deps;
 
   app.get('/', async (req, reply) => {
     const events = await eventService.listPublicEvents();
@@ -185,9 +214,10 @@ export async function registerEventRoutes(
           req.params.eventId,
           req.user.id,
         );
+        const metrics = await dashboardService.getMetrics(event.id);
 
         if (prefersJson(req)) {
-          return reply.code(200).send(event);
+          return reply.code(200).send({ ...event, dashboard: metrics });
         }
 
         let notice: string | null = null;
@@ -197,17 +227,16 @@ export async function registerEventRoutes(
           notice = 'Alterações salvas com sucesso.';
         }
 
-        return reply.view('organizer-event.ejs', {
-          title: `Gestão: ${event.name}`,
-          user: req.user,
-          event,
-          error: null,
-          notice,
-          values: buildEditFormValues(event),
-          formatPriceBrl,
-          formatDateTimePtBr,
-          formatEventStatusPtBr,
-        });
+        return reply.view(
+          'organizer-event.ejs',
+          buildOrganizerEventViewModel({
+            user: req.user,
+            event,
+            metrics,
+            error: null,
+            notice,
+          }),
+        );
       } catch (err) {
         if (err instanceof EventForbiddenError) {
           return sendForbidden(req, reply);
@@ -258,17 +287,18 @@ export async function registerEventRoutes(
             req.params.eventId,
             req.user.id,
           );
-          return reply.code(422).view('organizer-event.ejs', {
-            title: `Gestão: ${event.name}`,
-            user: req.user,
-            event,
-            error: err.message,
-            notice: null,
-            values: buildEditFormValues(event, body),
-            formatPriceBrl,
-            formatDateTimePtBr,
-            formatEventStatusPtBr,
-          });
+          const metrics = await dashboardService.getMetrics(event.id);
+          return reply.code(422).view(
+            'organizer-event.ejs',
+            buildOrganizerEventViewModel({
+              user: req.user,
+              event,
+              metrics,
+              error: err.message,
+              notice: null,
+              body,
+            }),
+          );
         }
         if (err instanceof EventConflictError) {
           if (prefersJson(req)) {
@@ -281,17 +311,17 @@ export async function registerEventRoutes(
             req.params.eventId,
             req.user.id,
           );
-          return reply.code(409).view('organizer-event.ejs', {
-            title: `Gestão: ${event.name}`,
-            user: req.user,
-            event,
-            error: err.message,
-            notice: null,
-            values: buildEditFormValues(event),
-            formatPriceBrl,
-            formatDateTimePtBr,
-            formatEventStatusPtBr,
-          });
+          const metrics = await dashboardService.getMetrics(event.id);
+          return reply.code(409).view(
+            'organizer-event.ejs',
+            buildOrganizerEventViewModel({
+              user: req.user,
+              event,
+              metrics,
+              error: err.message,
+              notice: null,
+            }),
+          );
         }
         throw err;
       }
@@ -333,17 +363,17 @@ export async function registerEventRoutes(
             req.params.eventId,
             req.user.id,
           );
-          return reply.code(409).view('organizer-event.ejs', {
-            title: `Gestão: ${event.name}`,
-            user: req.user,
-            event,
-            error: err.message,
-            notice: null,
-            values: buildEditFormValues(event),
-            formatPriceBrl,
-            formatDateTimePtBr,
-            formatEventStatusPtBr,
-          });
+          const metrics = await dashboardService.getMetrics(event.id);
+          return reply.code(409).view(
+            'organizer-event.ejs',
+            buildOrganizerEventViewModel({
+              user: req.user,
+              event,
+              metrics,
+              error: err.message,
+              notice: null,
+            }),
+          );
         }
         throw err;
       }
