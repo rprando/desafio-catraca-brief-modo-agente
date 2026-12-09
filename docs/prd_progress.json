@@ -43,15 +43,15 @@
         "F01",
         "F02"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
       "pr": null,
-      "evaluated_commit": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-12-08T21:30:00-03:00",
-      "completed_at": null
+      "evaluated_commit": "addeb5098c4f9b5eec2cbd7ce130ec196598b64b",
+      "report_path": "docs/F03-purchase-gateway/eval-report-2026-12-09T02-22-50Z.md",
+      "started_at": "2026-12-08T23:02:00-03:00",
+      "updated_at": "2026-12-09T02:22:50Z",
+      "completed_at": "2026-12-09T02:22:50Z"
     },
     "F04": {
       "name": "API de Parceiros (Contrato Fixo e Concorrência sob Rajada)",
