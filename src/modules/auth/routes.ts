@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import type { AppConfig } from '../../config.js';
-import { prefersJson, requireOrganizer } from './middleware.js';
+import { prefersJson } from './middleware.js';
 import { hashPassword, verifyPassword } from './password.js';
 import { EmailAlreadyExistsError, UserRepository } from './repository.js';
 import { clearSessionCookie, setSessionCookie } from './session.js';
@@ -32,13 +32,6 @@ export async function registerAuthRoutes(
     } catch {
       return reply.code(503).send({ status: 'error', db: 'error' });
     }
-  });
-
-  app.get('/', async (req, reply) => {
-    return reply.view('home.ejs', {
-      title: 'Vitrine de Eventos',
-      user: req.user,
-    });
   });
 
   app.get('/register', async (req, reply) => {
@@ -179,12 +172,5 @@ export async function registerAuthRoutes(
       return reply.code(200).send({ ok: true });
     }
     return reply.redirect('/');
-  });
-
-  app.get('/organizer', { preHandler: [requireOrganizer] }, async (req, reply) => {
-    return reply.view('organizer.ejs', {
-      title: 'Área do Organizador',
-      user: req.user,
-    });
   });
 }

@@ -10,6 +10,9 @@ import { createAttachUserHook } from './modules/auth/middleware.js';
 import { UserRepository } from './modules/auth/repository.js';
 import { registerAuthRoutes } from './modules/auth/routes.js';
 import './modules/auth/types.js';
+import { EventRepository } from './modules/events/repository.js';
+import { registerEventRoutes } from './modules/events/routes.js';
+import { EventService } from './modules/events/service.js';
 
 export interface BuildAppOptions {
   pool: pg.Pool;
@@ -32,6 +35,8 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   });
 
   const userRepo = new UserRepository(options.pool);
+  const eventRepo = new EventRepository(options.pool);
+  const eventService = new EventService(options.pool, eventRepo);
 
   app.decorateRequest('user', null);
   app.addHook('preHandler', createAttachUserHook(userRepo, config));
@@ -40,6 +45,10 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     pool: options.pool,
     userRepo,
     config,
+  });
+
+  await registerEventRoutes(app, {
+    eventService,
   });
 
   return app;

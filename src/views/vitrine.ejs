@@ -1,0 +1,38 @@
+<section class="card" style="margin-bottom: 1.5rem;">
+  <h1>Vitrine de Eventos</h1>
+  <p class="muted">Descubra shows, workshops e meetups publicados com ingressos disponíveis.</p>
+  <% if (user) { %>
+    <p>Você está autenticado como <strong><%= user.name %></strong> (<%= user.email %>).</p>
+  <% } else { %>
+    <p>
+      <a href="/login" class="btn">Entrar</a>
+      <a href="/register" style="margin-left:0.75rem;">Criar conta de participante</a>
+    </p>
+  <% } %>
+</section>
+
+<section class="card">
+  <h2>Eventos disponíveis</h2>
+  <% if (!events || events.length === 0) { %>
+    <p class="muted">Nenhum evento publicado no momento.</p>
+  <% } else { %>
+    <div class="event-grid">
+      <% events.forEach((event) => { %>
+        <article class="event-card" data-event-id="<%= event.id %>">
+          <h3><%= event.name %></h3>
+          <p class="event-meta"><strong>Data e hora:</strong> <%= formatDateTimePtBr(event.startsAt) %></p>
+          <p class="event-meta"><strong>Local:</strong> <%= event.location %></p>
+          <p class="event-meta"><strong>Preço:</strong> <%= formatPriceBrl(event.priceCents) %></p>
+          <p class="event-meta">
+            <% if (event.availableSeats > 0) { %>
+              <strong>Disponibilidade:</strong>
+              <%= event.availableSeats %> <%= event.availableSeats === 1 ? 'vaga disponível' : 'vagas disponíveis' %>
+            <% } else { %>
+              <span class="badge badge-danger">Ingressos esgotados</span>
+            <% } %>
+          </p>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
