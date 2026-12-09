@@ -87,6 +87,8 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     eventService,
     dashboardService,
     checkinService,
+  });
+
   await registerPartnerApiRoutes(app, {
     config,
     eventService,
