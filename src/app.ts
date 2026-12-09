@@ -18,6 +18,7 @@ import { registerEventRoutes } from './modules/events/routes.js';
 import { EventService } from './modules/events/service.js';
 import { SimulatedPaymentGateway } from './modules/gateway/simulator.js';
 import { PaymentWorker } from './modules/gateway/worker.js';
+import { registerPartnerApiRoutes } from './modules/partner-api/routes.js';
 import { TicketRepository } from './modules/tickets/repository.js';
 import { registerTicketRoutes } from './modules/tickets/routes.js';
 import { PurchaseService } from './modules/tickets/service.js';
@@ -86,6 +87,10 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     eventService,
     dashboardService,
     checkinService,
+  await registerPartnerApiRoutes(app, {
+    config,
+    eventService,
+    purchaseService,
   });
 
   if (options.startWorker) {
