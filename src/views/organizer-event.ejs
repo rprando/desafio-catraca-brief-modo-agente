@@ -73,8 +73,59 @@
   </section>
 <% } %>
 
-<!-- Slots preparados para F05 (Painel e Check-in) e F06 (Cancelamento) -->
 <section id="event-dashboard-slot" class="card" style="margin-bottom: 1.5rem;">
   <h2>Painel do evento</h2>
-  <p class="muted">Lotação: <strong><%= event.capacity %></strong> · Vagas disponíveis: <strong><%= event.availableSeats %></strong></p>
+  <p class="muted">Números consolidados de vitrine e API de parceiros.</p>
+  <div class="summary-grid" data-testid="event-dashboard">
+    <div class="event-card" data-metric="confirmed">
+      <div class="muted">Confirmados</div>
+      <div style="font-size: 1.5rem; font-weight: 700;"><%= metrics.confirmedCount %></div>
+    </div>
+    <div class="event-card" data-metric="pending">
+      <div class="muted">Pendentes</div>
+      <div style="font-size: 1.5rem; font-weight: 700;"><%= metrics.pendingCount %></div>
+    </div>
+    <div class="event-card" data-metric="checked-in">
+      <div class="muted">Check-ins</div>
+      <div style="font-size: 1.5rem; font-weight: 700;"><%= metrics.checkedInCount %></div>
+    </div>
+    <div class="event-card" data-metric="available-seats">
+      <div class="muted">Vagas disponíveis</div>
+      <div style="font-size: 1.5rem; font-weight: 700;"><%= metrics.availableSeats %></div>
+    </div>
+    <div class="event-card" data-metric="revenue">
+      <div class="muted">Receita</div>
+      <div style="font-size: 1.5rem; font-weight: 700;"><%= metrics.revenueFormatted %></div>
+    </div>
+    <div class="event-card" data-metric="refunded">
+      <div class="muted">Estornados</div>
+      <div style="font-size: 1.5rem; font-weight: 700;"><%= metrics.refundedCount %></div>
+    </div>
+  </div>
 </section>
+
+<section id="event-checkin-slot" class="card" style="margin-bottom: 1.5rem;">
+  <h2>Check-in de ingressos</h2>
+  <p class="muted">Informe o código único do ingresso para validar a entrada na portaria.</p>
+
+  <% if (checkinResult) { %>
+    <div class="<%= checkinResult.ok ? 'alert-success' : 'alert-error' %>" role="<%= checkinResult.ok ? 'status' : 'alert' %>" data-testid="checkin-result"><%= checkinResult.message %></div>
+  <% } %>
+
+  <form action="/organizer/events/<%= event.id %>/checkin" method="POST">
+    <div class="form-group">
+      <label for="checkin-code">Código do ingresso</label>
+      <input
+        id="checkin-code"
+        name="code"
+        type="text"
+        autocomplete="off"
+        placeholder="Ex.: AB12CD34"
+        value="<%= checkinResult && !checkinResult.ok ? checkinCode : '' %>"
+      />
+    </div>
+    <button type="submit" class="btn btn-primary">Validar check-in</button>
+  </form>
+</section>
+
+<!-- Slot preparado para F06 (Cancelamento) -->
