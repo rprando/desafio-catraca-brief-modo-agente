@@ -128,4 +128,15 @@
   </form>
 </section>
 
-<!-- Slot preparado para F06 (Cancelamento) -->
+<% if (event.status === 'published') { %>
+  <section id="event-cancellation-slot" class="card" style="margin-bottom: 1.5rem; border-color: #fecaca;">
+    <h2>Cancelar evento</h2>
+    <p class="muted">
+      O cancelamento é irreversível. O evento será removido imediatamente da vitrine e da API de parceiros,
+      ingressos confirmados serão estornados e ingressos pendentes serão cancelados.
+    </p>
+    <form action="/organizer/events/<%= event.id %>/cancel" method="POST">
+      <button type="submit" class="btn btn-danger">Cancelar evento</button>
+    </form>
+  </section>
+<% } %>
