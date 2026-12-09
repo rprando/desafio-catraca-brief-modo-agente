@@ -26,6 +26,7 @@ interface EventIdParams {
 interface EventPageQuery {
   saved?: string;
   published?: string;
+  cancelled?: string;
 }
 
 function toFormString(value: unknown, fallback = ''): string {
@@ -221,7 +222,10 @@ export async function registerEventRoutes(
         }
 
         let notice: string | null = null;
-        if (req.query.published === '1') {
+        if (req.query.cancelled === '1') {
+          notice =
+            'Evento cancelado irreversivelmente. Ingressos confirmados foram estornados e ingressos pendentes foram cancelados.';
+        } else if (req.query.published === '1') {
           notice = 'Evento publicado com sucesso! Agora ele está visível na vitrine.';
         } else if (req.query.saved === '1') {
           notice = 'Alterações salvas com sucesso.';

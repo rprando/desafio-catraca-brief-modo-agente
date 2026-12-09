@@ -101,15 +101,15 @@
         "F04",
         "F05"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
       "pr": null,
-      "evaluated_commit": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-12-08T21:30:00-03:00",
-      "completed_at": null
+      "evaluated_commit": "ba4a8a1fb5e7baf0735d8d9f56c8c1b2c689d9f8",
+      "report_path": "docs/F06-cancellation-integration/eval-report-2026-12-09T03-45-56Z.md",
+      "started_at": "2026-12-09T00:25:00-03:00",
+      "updated_at": "2026-12-09T03:45:56Z",
+      "completed_at": "2026-12-09T03:45:56Z"
     }
   }
 }

@@ -10,6 +10,8 @@ import { createAttachUserHook } from './modules/auth/middleware.js';
 import { UserRepository } from './modules/auth/repository.js';
 import { registerAuthRoutes } from './modules/auth/routes.js';
 import './modules/auth/types.js';
+import { registerCancellationRoutes } from './modules/cancellation/routes.js';
+import { EventCancellationService } from './modules/cancellation/service.js';
 import { registerCheckinRoutes } from './modules/checkin/routes.js';
 import { CheckinService } from './modules/checkin/service.js';
 import { DashboardService } from './modules/dashboard/service.js';
@@ -63,6 +65,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   );
   const dashboardService = new DashboardService(options.pool);
   const checkinService = new CheckinService(options.pool, eventRepo, ticketRepo);
+  const cancellationService = new EventCancellationService(options.pool);
 
   app.decorateRequest('user', null);
   app.addHook('preHandler', createAttachUserHook(userRepo, config));
@@ -87,6 +90,12 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     eventService,
     dashboardService,
     checkinService,
+  });
+
+  await registerCancellationRoutes(app, {
+    eventService,
+    dashboardService,
+    cancellationService,
   });
 
   await registerPartnerApiRoutes(app, {
