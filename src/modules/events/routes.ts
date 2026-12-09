@@ -92,6 +92,9 @@ export async function registerEventRoutes(
       title: 'Vitrine de Eventos',
       user: req.user,
       events,
+      error: null,
+      errorEventId: null,
+      cardNumber: '',
       formatPriceBrl,
       formatDateTimePtBr,
     });

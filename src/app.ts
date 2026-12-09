@@ -13,11 +13,18 @@ import './modules/auth/types.js';
 import { EventRepository } from './modules/events/repository.js';
 import { registerEventRoutes } from './modules/events/routes.js';
 import { EventService } from './modules/events/service.js';
+import { SimulatedPaymentGateway } from './modules/gateway/simulator.js';
+import { PaymentWorker } from './modules/gateway/worker.js';
+import { TicketRepository } from './modules/tickets/repository.js';
+import { registerTicketRoutes } from './modules/tickets/routes.js';
+import { PurchaseService } from './modules/tickets/service.js';
 
 export interface BuildAppOptions {
   pool: pg.Pool;
   config?: AppConfig;
   logger?: boolean;
+  startWorker?: boolean;
+  workerPollIntervalMs?: number;
 }
 
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance> {
@@ -36,7 +43,20 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
 
   const userRepo = new UserRepository(options.pool);
   const eventRepo = new EventRepository(options.pool);
+  const ticketRepo = new TicketRepository(options.pool);
   const eventService = new EventService(options.pool, eventRepo);
+  const gateway = new SimulatedPaymentGateway({
+    fastMinMs: config.gatewayFastMinMs,
+    fastMaxMs: config.gatewayFastMaxMs,
+    slowMinMs: config.gatewaySlowMinMs,
+    slowMaxMs: config.gatewaySlowMaxMs,
+  });
+  const purchaseService = new PurchaseService(
+    options.pool,
+    eventRepo,
+    ticketRepo,
+    gateway,
+  );
 
   app.decorateRequest('user', null);
   app.addHook('preHandler', createAttachUserHook(userRepo, config));
@@ -50,6 +70,22 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   await registerEventRoutes(app, {
     eventService,
   });
+
+  await registerTicketRoutes(app, {
+    eventService,
+    purchaseService,
+  });
+
+  if (options.startWorker) {
+    const paymentWorker = new PaymentWorker(options.pool, {
+      pollIntervalMs: options.workerPollIntervalMs ?? 200,
+      logger: app.log,
+    });
+    paymentWorker.start();
+    app.addHook('onClose', async () => {
+      await paymentWorker.stop();
+    });
+  }
 
   return app;
 }

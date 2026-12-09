@@ -1,0 +1,29 @@
+<section class="card">
+  <div class="event-header" style="margin-bottom: 1rem;">
+    <h1 style="margin: 0;">Meus ingressos</h1>
+    <a href="/" class="btn">Voltar à vitrine</a>
+  </div>
+
+  <% if (notice) { %>
+    <div class="alert-success" role="status"><%= notice %></div>
+  <% } %>
+
+  <% if (!tickets || tickets.length === 0) { %>
+    <p class="muted">Você ainda não comprou nenhum ingresso.</p>
+  <% } else { %>
+    <div class="ticket-list">
+      <% tickets.forEach((ticket) => { %>
+        <article class="event-card ticket-card" data-ticket-id="<%= ticket.id %>" data-ticket-status="<%= ticket.status %>">
+          <div class="event-header">
+            <h3><%= ticket.eventName %></h3>
+            <span class="badge badge-<%= ticket.status %>"><%= formatTicketStatusPtBr(ticket.status) %></span>
+          </div>
+          <p class="event-meta"><strong>Código do ingresso:</strong> <code class="ticket-code"><%= ticket.code %></code></p>
+          <p class="event-meta"><strong>Data e hora:</strong> <%= formatDateTimePtBr(ticket.eventStartsAt) %></p>
+          <p class="event-meta"><strong>Local:</strong> <%= ticket.eventLocation %></p>
+          <p class="event-meta"><strong>Valor pago:</strong> <%= formatPriceBrl(ticket.unitPriceCents) %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

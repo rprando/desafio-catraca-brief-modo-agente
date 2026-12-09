@@ -16,6 +16,7 @@ async function start(): Promise<void> {
       pool,
       config,
       logger: process.env.NODE_ENV !== 'test',
+      startWorker: true,
     });
 
     const shutdown = async (signal: string) => {

@@ -3,6 +3,9 @@
   <p class="muted">Descubra shows, workshops e meetups publicados com ingressos disponíveis.</p>
   <% if (user) { %>
     <p>Você está autenticado como <strong><%= user.name %></strong> (<%= user.email %>).</p>
+    <% if (user.role === 'participant') { %>
+      <p><a href="/my-tickets" class="btn">Meus ingressos</a></p>
+    <% } %>
   <% } else { %>
     <p>
       <a href="/login" class="btn">Entrar</a>
@@ -13,6 +16,11 @@
 
 <section class="card">
   <h2>Eventos disponíveis</h2>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert-error" role="alert"><%= error %></div>
+  <% } %>
+
   <% if (!events || events.length === 0) { %>
     <p class="muted">Nenhum evento publicado no momento.</p>
   <% } else { %>
@@ -31,6 +39,34 @@
               <span class="badge badge-danger">Ingressos esgotados</span>
             <% } %>
           </p>
+
+          <% if (event.availableSeats > 0) { %>
+            <% if (user && user.role === 'participant') { %>
+              <form action="/events/<%= event.id %>/purchase" method="POST" style="margin-top: 1rem;">
+                <div class="form-group">
+                  <label for="card-<%= event.id %>">Número do cartão (16 dígitos)</label>
+                  <input
+                    id="card-<%= event.id %>"
+                    name="cardNumber"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="4000000000000001"
+                    required
+                    value="<%= (typeof errorEventId !== 'undefined' && errorEventId === event.id && typeof cardNumber !== 'undefined') ? cardNumber : '' %>"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">Comprar ingresso</button>
+              </form>
+            <% } else if (!user) { %>
+              <p class="muted" style="margin-top: 0.75rem;">
+                <a href="/login">Entre como participante</a> para comprar ingressos.
+              </p>
+            <% } else { %>
+              <p class="muted" style="margin-top: 0.75rem;">
+                Compras na vitrine são realizadas com conta de participante.
+              </p>
+            <% } %>
+          <% } %>
         </article>
       <% }) %>
     </div>
