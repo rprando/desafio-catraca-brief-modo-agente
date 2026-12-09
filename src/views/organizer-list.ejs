@@ -1,0 +1,107 @@
+<section class="card" style="margin-bottom: 1.5rem;">
+  <h1>Área do Organizador</h1>
+  <p>Bem-vindo, <strong><%= user.name %></strong> (<%= user.email %>).</p>
+  <p class="muted">Gerencie seus eventos nesta área exclusiva.</p>
+</section>
+
+<section class="card" style="margin-bottom: 1.5rem;">
+  <h2>Criar novo evento</h2>
+  <p class="muted">Todo evento nasce como <strong>Rascunho</strong> e fica oculto na vitrine até ser publicado.</p>
+
+  <% if (error) { %>
+    <div class="alert-error" role="alert"><%= error %></div>
+  <% } %>
+
+  <form action="/organizer/events" method="POST">
+    <div class="form-group">
+      <label for="name">Nome do evento</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        placeholder="Ex.: Show Acústico no Bar Central"
+        value="<%= values.name %>"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="startsAt">Data e hora de início</label>
+      <input
+        id="startsAt"
+        name="startsAt"
+        type="datetime-local"
+        required
+        value="<%= values.startsAt %>"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="location">Local</label>
+      <input
+        id="location"
+        name="location"
+        type="text"
+        required
+        placeholder="Ex.: Bar Central"
+        value="<%= values.location %>"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="capacity">Lotação máxima</label>
+      <input
+        id="capacity"
+        name="capacity"
+        type="number"
+        min="1"
+        step="1"
+        required
+        value="<%= values.capacity %>"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="price">Preço do ingresso (R$)</label>
+      <input
+        id="price"
+        name="price"
+        type="text"
+        inputmode="decimal"
+        required
+        placeholder="Ex.: 100.00 ou 100,00"
+        value="<%= values.price %>"
+      />
+    </div>
+
+    <button type="submit" class="btn">Criar evento (rascunho)</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Meus eventos</h2>
+  <% if (!events || events.length === 0) { %>
+    <p class="muted">Você ainda não cadastrou nenhum evento.</p>
+  <% } else { %>
+    <div class="event-grid">
+      <% events.forEach((event) => { %>
+        <article class="event-card" data-event-id="<%= event.id %>">
+          <div class="event-header">
+            <h3><%= event.name %></h3>
+            <span class="badge badge-<%= event.status %>"><%= formatEventStatusPtBr(event.status) %></span>
+          </div>
+          <p class="event-meta"><strong>Data e hora:</strong> <%= formatDateTimePtBr(event.startsAt) %></p>
+          <p class="event-meta"><strong>Local:</strong> <%= event.location %></p>
+          <p class="event-meta"><strong>Preço:</strong> <%= formatPriceBrl(event.priceCents) %></p>
+          <p class="event-meta">
+            <strong>Lotação:</strong> <%= event.capacity %>
+            (<%= event.availableSeats %> <%= event.availableSeats === 1 ? 'vaga disponível' : 'vagas disponíveis' %>)
+          </p>
+          <p style="margin-top: 0.75rem;">
+            <a href="/organizer/events/<%= event.id %>" class="btn">Gerenciar evento</a>
+          </p>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

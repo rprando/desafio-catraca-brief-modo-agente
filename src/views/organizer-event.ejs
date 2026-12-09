@@ -1,0 +1,80 @@
+<p style="margin-bottom: 1rem;">
+  <a href="/organizer">&larr; Voltar para meus eventos</a>
+</p>
+
+<section class="card" style="margin-bottom: 1.5rem;">
+  <div class="event-header">
+    <h1><%= event.name %></h1>
+    <span class="badge badge-<%= event.status %>"><%= formatEventStatusPtBr(event.status) %></span>
+  </div>
+  <p class="muted">URL de gestão: <code>/organizer/events/<%= event.id %></code></p>
+
+  <% if (notice) { %>
+    <div class="alert-success" role="status"><%= notice %></div>
+  <% } %>
+
+  <% if (error) { %>
+    <div class="alert-error" role="alert"><%= error %></div>
+  <% } %>
+
+  <div class="summary-grid">
+    <div><strong>Data e hora:</strong> <%= formatDateTimePtBr(event.startsAt) %></div>
+    <div><strong>Local:</strong> <%= event.location %></div>
+    <div><strong>Preço atual:</strong> <%= formatPriceBrl(event.priceCents) %></div>
+    <div><strong>Lotação:</strong> <%= event.capacity %></div>
+    <div><strong>Vagas disponíveis:</strong> <%= event.availableSeats %></div>
+  </div>
+
+  <% if (event.status === 'draft') { %>
+    <form action="/organizer/events/<%= event.id %>/publish" method="POST" style="margin-top: 1.25rem;">
+      <button type="submit" class="btn btn-primary">Publicar evento na vitrine</button>
+    </form>
+  <% } %>
+</section>
+
+<% if (event.status !== 'cancelled') { %>
+  <section class="card" style="margin-bottom: 1.5rem;">
+    <h2>Editar evento</h2>
+    <p class="muted">Alterações de preço valem apenas para compras futuras. A lotação não pode ser reduzida abaixo das vagas já ocupadas.</p>
+
+    <form action="/organizer/events/<%= event.id %>/edit" method="POST">
+      <div class="form-group">
+        <label for="name">Nome do evento</label>
+        <input id="name" name="name" type="text" required value="<%= values.name %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="startsAt">Data e hora de início</label>
+        <input id="startsAt" name="startsAt" type="datetime-local" required value="<%= values.startsAt %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="location">Local</label>
+        <input id="location" name="location" type="text" required value="<%= values.location %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="capacity">Lotação máxima</label>
+        <input id="capacity" name="capacity" type="number" min="1" step="1" required value="<%= values.capacity %>" />
+      </div>
+
+      <div class="form-group">
+        <label for="price">Preço do ingresso (R$)</label>
+        <input id="price" name="price" type="text" inputmode="decimal" required value="<%= values.price %>" />
+      </div>
+
+      <button type="submit" class="btn">Salvar alterações</button>
+    </form>
+  </section>
+<% } else { %>
+  <section class="card" style="margin-bottom: 1.5rem;">
+    <h2>Evento cancelado</h2>
+    <p class="muted">Este evento foi cancelado irreversivelmente e não pode mais ser editado nem republicado.</p>
+  </section>
+<% } %>
+
+<!-- Slots preparados para F05 (Painel e Check-in) e F06 (Cancelamento) -->
+<section id="event-dashboard-slot" class="card" style="margin-bottom: 1.5rem;">
+  <h2>Painel do evento</h2>
+  <p class="muted">Lotação: <strong><%= event.capacity %></strong> · Vagas disponíveis: <strong><%= event.availableSeats %></strong></p>
+</section>
