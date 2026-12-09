@@ -62,15 +62,15 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "pr": null,
-      "evaluated_commit": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-12-08T21:30:00-03:00",
-      "completed_at": null
+      "pr": "https://github.com/rprando/desafio-catraca-brief-modo-agente/pull/1",
+      "evaluated_commit": "2de0796c27cf4323ba6e9c87d6d98d01c65c2cbe",
+      "report_path": "docs/F04-partner-api/eval-report-2026-12-09T03-00-17Z.md",
+      "started_at": "2026-12-08T23:39:29-03:00",
+      "updated_at": "2026-12-09T03:00:17Z",
+      "completed_at": "2026-12-09T03:00:17Z"
     },
     "F05": {
       "name": "Check-in de Ingressos e Painel do Organizador",
@@ -81,15 +81,15 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
-      "pr": null,
-      "evaluated_commit": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-12-08T21:30:00-03:00",
-      "completed_at": null
+      "pr": "https://github.com/rprando/desafio-catraca-brief-modo-agente/pull/2",
+      "evaluated_commit": "b75b883c6e91879957085b7b250889e5b286c101",
+      "report_path": "docs/F05-checkin-dashboard/eval-report-2026-12-09T02-59-57Z.md",
+      "started_at": "2026-12-08T23:39:51-03:00",
+      "updated_at": "2026-12-09T02:59:57Z",
+      "completed_at": "2026-12-09T02:59:57Z"
     },
     "F06": {
       "name": "Cancelamento Irreversível de Eventos e Integração Cross-Feature",
