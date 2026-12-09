@@ -15,6 +15,7 @@ function runCommand(cmd, args, label, extraEnv = {}) {
     cwd: rootDir,
     stdio: 'inherit',
     env: { ...process.env, ...extraEnv },
+    shell: process.platform === 'win32' && cmd.endsWith('.cmd'),
   });
   if (result.error) {
     console.error(`[gates] Erro ao executar ${label}:`, result.error.message);
