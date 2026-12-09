@@ -8,15 +8,15 @@
       "priority": 1,
       "wave": 1,
       "dependencies": [],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 2,
       "failure_reason": null,
       "pr": null,
-      "evaluated_commit": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-12-08T21:30:00-03:00",
-      "completed_at": null
+      "evaluated_commit": "e6357ed64967a3edca2c501963649da280fac657",
+      "report_path": "docs/F01-harness-auth/eval-report-2026-12-09T01-29-48Z.md",
+      "started_at": "2026-12-08T21:40:00-03:00",
+      "updated_at": "2026-12-09T01:29:48Z",
+      "completed_at": "2026-12-09T01:29:48Z"
     },
     "F02": {
       "name": "Gestão de Eventos pelo Organizador e Vitrine Pública",
