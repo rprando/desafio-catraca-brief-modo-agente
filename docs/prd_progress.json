@@ -25,15 +25,15 @@
       "dependencies": [
         "F01"
       ],
-      "status": "pending",
-      "cycles": 0,
+      "status": "done",
+      "cycles": 1,
       "failure_reason": null,
       "pr": null,
-      "evaluated_commit": null,
-      "report_path": null,
-      "started_at": null,
-      "updated_at": "2026-12-08T21:30:00-03:00",
-      "completed_at": null
+      "evaluated_commit": "211c757959553a84544e62412e1db1a46ffa4dce",
+      "report_path": "docs/F02-events-vitrine/eval-report-2026-12-09T01-56-55Z.md",
+      "started_at": "2026-12-08T22:36:00-03:00",
+      "updated_at": "2026-12-09T01:56:55Z",
+      "completed_at": "2026-12-09T01:56:55Z"
     },
     "F03": {
       "name": "Motor de Vagas, Gateway Assíncrono, Compra na Vitrine e Meus Ingressos",
