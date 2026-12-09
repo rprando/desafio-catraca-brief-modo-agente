@@ -5,8 +5,8 @@ Porta de entrada oficial para qualquer agente de código (Gemini CLI, Claude Cod
 ## 1. Visão Geral
 **Catraca** é um MVP de venda e operação de ingressos para eventos pequenos (shows em bar, workshops, meetups), desenvolvido em modo agente com **SDD (Spec-Driven Development)**, **Harness Engineering**, **entrega em waves (incluindo wave paralela via worktrees + PRs)** e **avaliação independente**.
 
-- **Fonte oficial do brief:** [`desafio-catraca-brief-modo-agente.md`](./desafio-catraca-brief-modo-agente.md)
-- **Guia mestre de execução:** [`GUIA-EXECUCAO-AGENTE-CATRACA.md`](./GUIA-EXECUCAO-AGENTE-CATRACA.md)
+- **Especificação oficial do produto:** [`docs/PRD.md`](./docs/PRD.md)
+- **Estado atual do projeto:** [`docs/prd_progress.json`](./docs/prd_progress.json)
 - **Stack:** Node.js 22 LTS + TypeScript (`strict: true`) + Fastify + EJS (SSR HTML) + PostgreSQL 16 (`pg` com SQL migrations) + Docker Compose + Vitest + Supertest.
 
 ## 2. Comandos de Harness (Ambiente e Qualidade)
